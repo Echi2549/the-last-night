@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>THE LAST NIGHT - Web Pilot</title>
+<link rel="stylesheet" href="web_pilot.css">
+</head>
+<body>
+<div id="stage"><canvas id="game" height="360" aria-label="พื้นที่ทดสอบเกม"></canvas></div>
+<main>
+  <h1>THE LAST NIGHT: ทดสอบก่อนสร้างเกม</h1>
+  <p>ลองแต่ละข้อ แล้วกด ผ่าน หรือ ไม่ผ่าน ตามที่เห็นจริง</p>
+  <div class="tools">
+    <button id="left">เสียงซ้าย</button><button id="right">เสียงขวา</button>
+    <button id="full">เต็มจอ / แนวนอน</button><button id="reload">โหลดหน้าใหม่</button>
+  </div>
+  <ol id="tests"></ol>
+  <button id="copy">คัดลอกรายงาน</button>
+  <textarea id="report" rows="12" readonly aria-label="รายงาน"></textarea>
+</main>
+<div id="rotate">กรุณาหมุนมือถือเป็นแนวนอน</div>
+<div id="probe"></div>
+<script src="web_pilot.js"></script>
+</body>
+</html>

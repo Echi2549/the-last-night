@@ -1,0 +1,16 @@
+*{box-sizing:border-box}
+body{margin:0;background:#07090d;color:#ded8c8;font:16px/1.6 "Noto Sans Thai","Leelawadee UI",sans-serif}
+#stage{background:#000;display:flex;justify-content:center;align-items:center}
+canvas{display:block;max-width:100%;max-height:70vh;touch-action:none;image-rendering:pixelated}
+#stage:fullscreen canvas{max-height:100vh;width:100%;height:100%;object-fit:contain}
+main{max-width:720px;margin:auto;padding:16px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+h1{font-size:1.3rem}
+button{font:inherit;min-height:44px;padding:4px 14px;margin:4px;background:#1b222e;color:inherit;border:1px solid #58657a;border-radius:4px}
+li{margin:12px 0;border-bottom:1px solid #283041;padding-bottom:8px}
+li small{display:block;color:#e8b45a;overflow-wrap:anywhere}
+button.on[data-v="ผ่าน"]{background:#245c3a}
+button.on[data-v="ไม่ผ่าน"]{background:#7a2525}
+textarea{width:100%;background:#000;color:inherit}
+#rotate{display:none;position:fixed;inset:0;background:#07090d;place-items:center;font-size:1.4rem;text-align:center;z-index:9}
+@media (orientation:portrait) and (pointer:coarse){body.lock #rotate{display:grid}}
+#probe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
