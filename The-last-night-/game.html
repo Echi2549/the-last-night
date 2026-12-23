@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>THE LAST NIGHT</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none}
+canvas{display:block;margin:auto}
+#pad{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:144px;height:144px;display:grid;grid:repeat(3,1fr)/repeat(3,1fr);touch-action:none;color:#fff;font:22px sans-serif}
+#pad b{display:grid;place-items:center;background:#ffffff30;border-radius:6px}
+#hud{position:fixed;top:env(safe-area-inset-top);left:0;right:0;text-align:center;white-space:pre-line;font:16px/1.6 "Noto Sans Thai","Leelawadee UI",sans-serif;color:#ded8c8;text-shadow:0 0 4px #000,0 0 4px #000;pointer-events:none}
+#use{position:fixed;right:calc(24px + env(safe-area-inset-right));bottom:calc(32px + env(safe-area-inset-bottom));min-width:88px;height:64px;font:18px "Noto Sans Thai","Leelawadee UI",sans-serif}
+#use[hidden]{display:none}
+#light{position:fixed;right:calc(24px + env(safe-area-inset-right));bottom:calc(108px + env(safe-area-inset-bottom));min-width:88px;height:56px;padding:0 10px;font:16px "Noto Sans Thai","Leelawadee UI",sans-serif;color:#ded8c8;background:#ffffff20;border:1px solid #ffffff50;border-radius:8px;touch-action:none}
+#play,#play *{touch-action:none}
+#scare,#over{position:fixed;inset:0;z-index:20;background:#000;overflow:hidden}
+#scare[hidden],#over[hidden]{display:none}
+#scare img{width:100%;height:100%;object-fit:contain;animation:zoom 2.5s ease-in forwards,shake .12s 12}
+#over{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#ded8c8;font-family:Georgia,"Noto Sans Thai",serif}
+#over h2{margin:0;color:#c3202a;font-size:40px}
+#over button{width:220px;height:52px;font-size:18px;color:#ded8c8;background:#1a0b0d;border:1px solid #a33}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.35)}}
+@keyframes shake{25%{translate:-12px 6px}75%{translate:12px -6px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&display=swap">
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+<main id="menu">
+<div class="art"><img src="assets/menu/house.jpg" alt=""><i class="glow"></i></div><div class="rain"></div><div class="fog"></div>
+<section id="MAIN_MENU" class="col"><header><h1><small>THE</small>LAST <em>NIGHT</em></h1><p>THE HOUSE REMEMBERS EVERYTHING.</p></header>
+<nav><button class="red" data-go="GAMEPLAY">START GAME</button><button data-go="SETTINGS">SETTINGS</button><button data-go="CREDITS">CREDITS</button><p>A NIGHT YOU WILL NEVER FORGET</p></nav></section>
+<section id="SETTINGS" class="panel" hidden><h2>SETTINGS</h2>
+<label>Master Volume<input type="range" id="master" max="100"></label><label>Music Volume<input type="range" id="music" max="100"></label><label>SFX Volume<input type="range" id="sfx" max="100"></label>
+<p><b>คอมพิวเตอร์:</b> WASD หรือปุ่มลูกศร = เดิน, E = ซ่อน/ออกจากที่ซ่อน และเปิดประตูทางออก, F = เปิด/ปิดไฟฉาย<br><b>มือถือ:</b> ปุ่มลูกศรซ้ายล่าง = เดิน, "ไฟฉาย" ขวาล่าง = เปิด/ปิด, "ใช้" (ขึ้นเมื่ออยู่ใกล้ที่ซ่อนหรือประตูที่ปลดล็อก) = ซ่อน/เปิดประตู</p>
+<button data-go="MAIN_MENU">BACK</button></section>
+<section id="CREDITS" class="panel" hidden><h2>THE LAST NIGHT</h2><p>Genre: Psychological Survival Horror<br>Development: Independent Game Project<br>Tools: HTML5, CSS3, JavaScript, Canvas 2D<br>Art and Assets: AI-assisted artwork and original project assets</p><button data-go="MAIN_MENU">BACK</button></section>
+</main>
+<div id="play" hidden>
+<canvas id="game" aria-label="บ้านในเกม"></canvas>
+<div id="pad" aria-label="ปุ่มทิศทาง"><i></i><b>▲</b><i></i><b>◀</b><i></i><b>▶</b><i></i><b>▼</b><i></i></div>
+<div id="hud"></div>
+<div id="scare" hidden><img src="assets/ghost/jumpscare.png" alt=""></div>
+<div id="over" hidden><h2>GAME OVER</h2><p>The Listener จับคุณได้</p><button id="retry">เล่นใหม่</button><button id="home">กลับเมนู</button></div>
+<button id="use" hidden>ใช้</button>
+<button id="light" title="กด F เพื่อเปิด/ปิดไฟฉาย">ไฟฉาย</button>
+</div>
+<script src="config.js"></script>
+<script src="rooms.js"></script>
+<script src="lighting.js"></script>
+<script src="game.js"></script>
+<script src="ghost.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
